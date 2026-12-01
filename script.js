@@ -1214,19 +1214,86 @@ function toggleVerMas(categoria) {
   renderProductos();
 }
 
+// ID de la planilla de stock (lo que está entre /d/ y /edit en la URL)
+const SHEET_ID = "1wLegO19-06hNTsL-Fta_nwkGSCcF3omBYVTqpCCKUZA";
+
+// Convierte texto CSV en una matriz de filas/celdas (soporta comillas y saltos de línea)
+function parseCSV(texto) {
+  const filas = [];
+  let fila = [];
+  let celda = "";
+  let entreComillas = false;
+
+  for (let i = 0; i < texto.length; i++) {
+    const c = texto[i];
+    if (entreComillas) {
+      if (c === '"') {
+        if (texto[i + 1] === '"') { celda += '"'; i++; }
+        else entreComillas = false;
+      } else {
+        celda += c;
+      }
+    } else if (c === '"') {
+      entreComillas = true;
+    } else if (c === ",") {
+      fila.push(celda); celda = "";
+    } else if (c === "\n" || c === "\r") {
+      if (c === "\r" && texto[i + 1] === "\n") i++;
+      fila.push(celda); celda = "";
+      filas.push(fila); fila = [];
+    } else {
+      celda += c;
+    }
+  }
+  if (celda !== "" || fila.length) { fila.push(celda); filas.push(fila); }
+  return filas;
+}
+
+// Lee una pestaña directo desde Google Sheets (la planilla debe estar compartida como "cualquiera con el enlace puede ver")
+async function leerPestañaGoogle(sheetName) {
+  const url = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(sheetName)}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const filas = parseCSV(await res.text());
+  if (filas.length < 2) return [];
+
+  const encabezados = filas[0].map(h => h.trim());
+  return filas
+    .slice(1)
+    .filter(f => f.some(c => String(c).trim() !== ""))
+    .map(f => {
+      const obj = {};
+      encabezados.forEach((h, i) => { if (h) obj[h] = f[i] !== undefined ? f[i] : ""; });
+      return obj;
+    });
+}
+
+// Verifica que los datos parezcan de equipos/productos (modelo o precio) y no de otra planilla
+function pareceCatalogo(filas) {
+  return filas.some(
+    f => getVal(f, "MODELO", "Modelo", "PRODUCTO", "Producto", "Product") ||
+         getVal(f, "USD", "Usd", "Precio", "PRECIO")
+  );
+}
+
 async function cargarProductos() {
   mostrarSkeletons();
 
-  const baseUrl = "https://opensheet.elk.sh/1wLegO19-06hNTsL-Fta_nwkGSCcF3omBYVTqpCCKUZA";
-  
   const fetchSafe = async (sheetName) => {
+    const cacheKey = `hassel_cache_${sheetName}`;
     try {
-      const res = await fetch(`${baseUrl}/${sheetName}`);
-      if (!res.ok) return [];
-      const data = await res.json();
-      return Array.isArray(data) ? data.map(normalizarFilaSheet) : [];
+      const filas = await leerPestañaGoogle(sheetName);
+      if (filas.length && !pareceCatalogo(filas)) {
+        throw new Error("Los datos no parecen un catálogo (faltan columnas MODELO/USD)");
+      }
+      try { localStorage.setItem(cacheKey, JSON.stringify(filas)); } catch (_) {}
+      return filas.map(normalizarFilaSheet);
     } catch (e) {
-      console.warn(`No se pudieron cargar datos de la pestaña ${sheetName}:`, e);
+      console.error(`[Stock] Falló la pestaña "${sheetName}":`, e);
+      try {
+        const guardado = JSON.parse(localStorage.getItem(cacheKey) || "[]");
+        if (Array.isArray(guardado) && guardado.length) return guardado.map(normalizarFilaSheet);
+      } catch (_) {}
       return [];
     }
   };
