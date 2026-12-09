@@ -1,0 +1,428 @@
+/* =====================================================
+   HASSEL BA · ESPECIAL NAVIDAD 2026
+   Todo el estilo navideño vive en este archivo.
+   Se activa con la clase "navidad" en <html> y se apaga
+   desde navidad.js (activa: false) o al llegar la fecha de fin.
+   Paleta: #FFFFFF · #D90724 · #008ACB · #000000 (sin fuentes nuevas)
+===================================================== */
+
+/* ---------- Visibilidad: lo navideño solo existe con html.navidad ---------- */
+
+html:not(.navidad) .nv-only {
+  display: none !important;
+}
+
+html.navidad #hero-clasico {
+  display: none;
+}
+
+/* ---------- Franja superior ---------- */
+
+#navidad-strip {
+  display: none;
+}
+
+html.navidad #navidad-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 28px;
+  z-index: 39; /* debajo del header (50), del menú (50) y de sus overlays (40+) */
+
+  padding: 0 12px;
+  overflow: hidden;
+  white-space: nowrap;
+
+  background: #D90724;
+  color: #fff;
+
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 480px) {
+  html.navidad #navidad-strip {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* El header y lo que depende de su altura bajan 28px (alto de la franja) */
+
+html.navidad {
+  scroll-padding-top: 28px;
+}
+
+html.navidad header.fixed {
+  top: 28px;
+}
+
+html.navidad #buscador-mobile-wrap {
+  top: 88px; /* 60px originales + 28px */
+}
+
+html.navidad #hero {
+  margin-top: 92px !important; /* 64px originales + 28px */
+}
+
+/* ---------- Hero navideño ---------- */
+
+.nv-hero {
+  --nv-bg-rgb: 255, 255, 255;
+  --nv-fg: #000;
+
+  position: relative;
+  overflow: hidden;
+  background: rgb(var(--nv-bg-rgb));
+  color: var(--nv-fg);
+}
+
+@media (prefers-color-scheme: dark) {
+  .nv-hero {
+    --nv-bg-rgb: 0, 0, 0;
+    --nv-fg: #fff;
+  }
+}
+
+/* Si la foto navideña todavía no existe se usa la foto anterior (oscura): texto claro */
+.nv-hero.nv-hero--fallback {
+  --nv-bg-rgb: 0, 0, 0;
+  --nv-fg: #fff;
+}
+
+.nv-hero__copy {
+  position: relative;
+  z-index: 2;
+
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 40px 20px 8px;
+}
+
+.nv-hero__copy-inner {
+  max-width: 32rem;
+}
+
+.nv-hero__eyebrow {
+  margin: 0 0 12px;
+  font-size: 11px;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  opacity: 0.55;
+}
+
+.nv-hero__title {
+  margin: 0 0 20px;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 600;
+  line-height: 0.95;
+}
+
+.nv-hero__text {
+  max-width: 28rem;
+  margin: 0 0 28px;
+  font-size: 1rem;
+  line-height: 1.5;
+  opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+  .nv-hero__text {
+    font-size: 1.125rem;
+  }
+}
+
+.nv-hero__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 640px) {
+  .nv-hero__actions {
+    flex-direction: row;
+  }
+}
+
+.nv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+@media (min-width: 640px) {
+  .nv-btn {
+    padding: 12px 26px;
+  }
+}
+
+.nv-btn--primary {
+  background: #D90724;
+  color: #fff;
+}
+
+.nv-btn--primary:hover {
+  opacity: 0.9;
+}
+
+.nv-btn--ghost {
+  border-color: currentColor;
+  color: var(--nv-fg);
+  border-color: rgba(128, 128, 128, 0.45);
+}
+
+.nv-btn--ghost:hover {
+  background: rgba(128, 128, 128, 0.12);
+}
+
+/* Imagen: en celular va debajo del texto; en desktop de fondo */
+
+.nv-hero__media {
+  position: relative;
+  z-index: 1;
+  margin: 28px 20px 0;
+}
+
+.nv-hero__media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 24px;
+  background: #ededf0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .nv-hero__media img {
+    background: #1c1c1e;
+  }
+}
+
+/* Cinta roja que cuelga del borde superior de la imagen */
+.nv-hero__media::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 10%;
+  width: 22px;
+  height: 78px;
+  background: #D90724;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  z-index: 3;
+  pointer-events: none;
+}
+
+.nv-hero__stats {
+  position: relative;
+  z-index: 2;
+  max-width: 1700px;
+  margin: 0 auto;
+  padding: 28px 20px 0;
+}
+
+@media (min-width: 768px) {
+  .nv-hero__media {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+  }
+
+  .nv-hero__media img {
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+    object-position: right center;
+  }
+
+  /* Velo suave del color de fondo para que el texto siempre se lea */
+  .nv-hero__media::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(var(--nv-bg-rgb), 0.95) 0%,
+      rgba(var(--nv-bg-rgb), 0.82) 32%,
+      rgba(var(--nv-bg-rgb), 0) 64%
+    );
+  }
+
+  .nv-hero__media::after {
+    right: 8%;
+    width: 28px;
+    height: 110px;
+  }
+
+  .nv-hero__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 560px;
+    padding-top: 96px;
+    padding-bottom: 72px;
+  }
+}
+
+/* ---------- Secciones nuevas ---------- */
+
+.nv-section-title {
+  margin: 0 0 8px;
+}
+
+/* Tiles de categoría */
+
+.nv-tile {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.nv-tile__img {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #ededf0;
+}
+
+@media (prefers-color-scheme: dark) {
+  .nv-tile__img {
+    background: #1c1c1e;
+  }
+}
+
+.nv-tile__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nv-tile:hover .nv-tile__img img {
+  transform: scale(1.03);
+}
+
+.nv-tile__label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.nv-tile__go {
+  font-size: 13px;
+  font-weight: 500;
+  color: #D90724;
+  white-space: nowrap;
+}
+
+.nv-tile:hover .nv-tile__go {
+  text-decoration: underline;
+}
+
+/* Selección de regalos (lista editorial) */
+
+.nv-list {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.nv-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+
+  color: inherit;
+  text-decoration: none;
+}
+
+.nv-row__t {
+  font-size: clamp(1.125rem, 2.4vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.nv-row__go {
+  font-size: 13px;
+  font-weight: 500;
+  color: #D90724;
+  white-space: nowrap;
+}
+
+.nv-row:hover .nv-row__go {
+  text-decoration: underline;
+}
+
+@media (prefers-color-scheme: dark) {
+  .nv-list {
+    border-top-color: rgba(255, 255, 255, 0.12);
+  }
+
+  .nv-row {
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.nv-pickup {
+  margin: 24px 0 0;
+  padding-left: 12px;
+  border-left: 3px solid #D90724;
+  font-size: 13px;
+  line-height: 1.5;
+  opacity: 0.65;
+}
+
+/* ---------- Cards de "Navidad en Hassel" ---------- */
+
+/* Cinta roja sobre la foto (esquina superior izquierda) */
+.nv-ribbon {
+  position: absolute;
+  top: 18px;
+  left: 0;
+  z-index: 10;
+
+  padding: 6px 20px 6px 12px;
+
+  background: #D90724;
+  color: #fff;
+
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 50%, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+
+/* Precio actual en rojo */
+#navidad-grid article p.text-xl {
+  color: #D90724;
+}
