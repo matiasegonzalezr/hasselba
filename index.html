@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="navidad">
 
 <head>
   <!-- Google Tag Manager -->
@@ -51,6 +51,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="reviews.css">
+<link rel="stylesheet" href="navidad.css">
 
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -130,6 +131,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PZLNQLPH"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+    <!-- FRANJA NAVIDAD -->
+    <div id="navidad-strip" class="nv-only" role="note">ESPECIAL NAVIDAD 2026 · REGALÁ APPLE</div>
     <!-- HEADER -->
     <header class="fixed top-0 left-0 w-full z-50 py-3 flex items-center justify-between glass" style="padding-left: max(20px, env(safe-area-inset-left) + 16px); padding-right: max(20px, env(safe-area-inset-right) + 16px);">
         <div class="flex items-center flex-1">
@@ -293,10 +296,157 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
     </section>
 
-    <!-- HERO -->
-    <!-- HERO FULL-WIDTH -->
-<!-- HERO FULL-WIDTH -->
-    <section id="hero" class="relative overflow-hidden" style="margin-top: 64px;">
+    <!-- =====================================================
+         ESPECIAL NAVIDAD 2026
+         Todo lo navideño tiene la clase "nv-only" y solo se ve con <html class="navidad">.
+         Para apagar la campaña: navidad.js → activa: false (o se apaga sola en la fecha "fin").
+    ====================================================== -->
+
+    <!-- HERO NAVIDAD -->
+    <section id="hero" class="nv-hero nv-only">
+
+        <div class="nv-hero__copy">
+            <div class="nv-hero__copy-inner">
+                <p class="nv-hero__eyebrow">Hassel BA · Berazategui</p>
+
+                <h1 class="nv-hero__title">
+                    Esta Navidad,<br> regalá Apple.
+                </h1>
+
+                <p class="nv-hero__text">
+                    Encontrá el regalo ideal entre nuestra selección de iPhone, Mac, iPad y Apple Watch.
+                </p>
+
+                <div class="nv-hero__actions">
+                    <a id="nv-hero-cta" href="#regalos" class="nv-btn nv-btn--primary">
+                        Ver regalos de Navidad
+                    </a>
+                    <a href="https://wa.me/5491136404202?text=Hola%20Hassel!%20Quiero%20asesoramiento%20para%20elegir%20un%20regalo."
+                        target="_blank" rel="noopener"
+                        class="nv-btn nv-btn--ghost">
+                        Consultar por WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fotos: img/navidad-hero.webp (desktop) e img/navidad-hero-mobile.webp (celular).
+             Si todavía no existen, se usa la foto anterior (img/img-HERO.webp). -->
+        <div class="nv-hero__media">
+            <picture>
+                <source media="(max-width: 767px)" srcset="img/navidad-hero-mobile.webp">
+                <img src="img/navidad-hero.webp"
+                     alt="Regalá Apple esta Navidad: iPhone, Mac, iPad y Apple Watch en Hassel BA, Berazategui"
+                     width="2400" height="1200"
+                     fetchpriority="high" loading="eager"
+                     onerror="this.onerror=null;this.parentNode.querySelectorAll('source').forEach(function(s){s.remove()});this.src='img/img-HERO.webp';this.closest('.nv-hero').classList.add('nv-hero--fallback');">
+            </picture>
+        </div>
+
+        <div class="nv-hero__stats">
+            <div class="grid grid-cols-3 gap-4 mb-10">
+                <div class="rounded-2xl bg-white dark:bg-zinc-900 border border-black/8 dark:border-white/8 p-5 flex flex-col items-center justify-center text-center">
+                    <p class="w-full text-2xl md:text-3xl font-semibold text-black dark:text-white text-center leading-none">+3000</p>
+                    <p class="w-full text-xs text-black/50 dark:text-white/50 mt-2 text-center leading-tight">iPhones vendidos</p>
+                </div>
+                <div class="rounded-2xl bg-white dark:bg-zinc-900 border border-black/8 dark:border-white/8 p-5 flex flex-col items-center justify-center text-center">
+                    <p class="w-full text-2xl md:text-3xl font-semibold text-black dark:text-white text-center leading-none">+6</p>
+                    <p class="w-full text-xs text-black/50 dark:text-white/50 mt-2 text-center leading-tight">Años en el mercado</p>
+                </div>
+                <div class="rounded-2xl bg-white dark:bg-zinc-900 border border-black/8 dark:border-white/8 p-5 flex flex-col items-center justify-center text-center">
+                    <p class="w-full text-2xl md:text-3xl font-semibold text-black dark:text-white text-center leading-none">Bera Centro</p>
+                    <p class="w-full text-xs text-black/50 dark:text-white/50 mt-2 text-center leading-tight">Entrega inmediata</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NAVIDAD EN HASSEL (se completa desde el Sheet: columna NAVIDAD = SI; si no hay productos, no se muestra) -->
+    <section id="navidad-hassel" class="nv-only py-16 px-5 bg-white dark:bg-zinc-900" hidden>
+        <div class="max-w-5xl mx-auto">
+            <div class="reveal mb-8">
+                <p class="text-[11px] uppercase tracking-[0.25em] text-black/45 dark:text-white/45 mb-2">Especial Navidad 2026</p>
+                <h2 class="text-2xl font-semibold text-black dark:text-white mb-2">Navidad en Hassel</h2>
+                <p class="text-sm text-black/55 dark:text-white/55">Una selección de regalos para esta Navidad. Retirás en el local o coordinamos entrega.</p>
+            </div>
+
+            <div id="navidad-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+        </div>
+    </section>
+
+    <!-- REGALOS POR CATEGORÍA -->
+    <section id="regalos" class="nv-only py-16 px-5 bg-[#f5f5f7] dark:bg-black">
+        <div class="max-w-5xl mx-auto">
+            <div class="reveal mb-8">
+                <p class="text-[11px] uppercase tracking-[0.25em] text-black/45 dark:text-white/45 mb-2">Regalá Apple</p>
+                <h2 class="text-2xl font-semibold text-black dark:text-white mb-2">Elegí por categoría</h2>
+            </div>
+
+            <!-- Fotos: img/navidad-iphone.webp, navidad-mac.webp, navidad-ipad.webp, navidad-watch.webp (1:1) -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                <a href="#iphone-new" class="reveal nv-tile">
+                    <div class="nv-tile__img">
+                        <img src="img/navidad-iphone.webp" alt="Regalar un iPhone – Hassel BA" loading="lazy" width="1200" height="1200" onerror="this.onerror=null;this.style.display='none'">
+                    </div>
+                    <div class="nv-tile__label"><span>iPhone</span><span class="nv-tile__go">Ver →</span></div>
+                </a>
+                <a href="#macbooks-new" class="reveal nv-tile" style="transition-delay: 100ms;">
+                    <div class="nv-tile__img">
+                        <img src="img/navidad-mac.webp" alt="Regalar una Mac – Hassel BA" loading="lazy" width="1200" height="1200" onerror="this.onerror=null;this.style.display='none'">
+                    </div>
+                    <div class="nv-tile__label"><span>Mac</span><span class="nv-tile__go">Ver →</span></div>
+                </a>
+                <a href="#ipads-new" class="reveal nv-tile" style="transition-delay: 200ms;">
+                    <div class="nv-tile__img">
+                        <img src="img/navidad-ipad.webp" alt="Regalar un iPad – Hassel BA" loading="lazy" width="1200" height="1200" onerror="this.onerror=null;this.style.display='none'">
+                    </div>
+                    <div class="nv-tile__label"><span>iPad</span><span class="nv-tile__go">Ver →</span></div>
+                </a>
+                <a href="#watch-new" class="reveal nv-tile" style="transition-delay: 300ms;">
+                    <div class="nv-tile__img">
+                        <img src="img/navidad-watch.webp" alt="Regalar un Apple Watch – Hassel BA" loading="lazy" width="1200" height="1200" onerror="this.onerror=null;this.style.display='none'">
+                    </div>
+                    <div class="nv-tile__label"><span>Apple Watch</span><span class="nv-tile__go">Ver →</span></div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SELECCIÓN DE REGALOS -->
+    <section id="regalos-seleccion" class="nv-only py-16 px-5 bg-white dark:bg-zinc-900">
+        <div class="max-w-5xl mx-auto">
+            <div class="reveal mb-8">
+                <p class="text-[11px] uppercase tracking-[0.25em] text-black/45 dark:text-white/45 mb-2">Ideas</p>
+                <h2 class="text-2xl font-semibold text-black dark:text-white mb-2">Selección de regalos</h2>
+            </div>
+
+            <div class="reveal nv-list">
+                <a href="#iphone-new" class="nv-row">
+                    <span class="nv-row__t">Para quienes quieren estrenar iPhone</span>
+                    <span class="nv-row__go">Ver iPhone →</span>
+                </a>
+                <a href="#macbooks-new" class="nv-row">
+                    <span class="nv-row__t">Para quienes buscan su primera Mac</span>
+                    <span class="nv-row__go">Ver Mac →</span>
+                </a>
+                <a href="#ipads-new" class="nv-row">
+                    <span class="nv-row__t">Para estudiar y crear: iPad</span>
+                    <span class="nv-row__go">Ver iPad →</span>
+                </a>
+                <a href="#watch-new" class="nv-row">
+                    <span class="nv-row__t">Para todos los días: Apple Watch</span>
+                    <span class="nv-row__go">Ver Apple Watch →</span>
+                </a>
+            </div>
+
+            <p class="nv-pickup">
+                Retiro en el local: Calle 14 571, Berazategui · Lunes a sábado de 10 a 14 y de 16 a 19:30 hs. También coordinamos entrega.
+            </p>
+        </div>
+    </section>
+
+    <!-- HERO (original, se oculta mientras dura la campaña de Navidad) -->
+    <section id="hero-clasico" class="relative overflow-hidden" style="margin-top: 64px;">
 
         <!-- Imagen de fondo optimizada -->
         <picture>
@@ -304,8 +454,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <img src="img/img-HERO.webp" 
                  alt="Local Hassel BA – iPhone en Berazategui"
                  class="absolute inset-0 w-full h-full object-cover"
-                 fetchpriority="high"
-                 loading="eager">
+                 loading="lazy">
         </picture>
 
         <!-- Overlay: oscuro a la izquierda, transparente a la derecha -->
@@ -1191,6 +1340,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <script src="script.js"></script>
     <script src="reviews.js"></script>
+    <script src="navidad.js"></script>
 
 <!-- WhatsApp FAB -->
 
